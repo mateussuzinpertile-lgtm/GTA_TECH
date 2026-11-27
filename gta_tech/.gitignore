@@ -1,0 +1,22 @@
+
+# Configurações locais e credenciais
+/config/local.php
+/config/secrets.php
+/.env
+/.env.*
+!/.env.example
+
+# Credenciais do ESP32
+/firmware/secrets.h
+
+# Dependências instaladas pelo Composer
+/vendor/
+
+# Logs e arquivos temporários
+*.log
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.php
+
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_headers.c>
+    <FilesMatch "^sw\.js$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# Bloqueia arquivos de configuração/backup caso sejam colocados por engano em public/.
+<FilesMatch "(?i)^(?:\.|.*\.(?:sql|log|sh|md|lock|ini|bak|old|dist))$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]

@@ -1,0 +1,24 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # A pasta public é a única que pode ser servida pelo navegador.
+    RewriteRule ^public(/|$) - [L]
+
+    # Bloqueia acesso HTTP direto às pastas privadas do projeto.
+    RewriteRule ^(app|apache|config|database|firmware|scripts|storage|vendor|views)(/|$) - [F,L,NC]
+
+    # Impede acesso a arquivos ocultos e arquivos operacionais/sensíveis.
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule \.(?:sql|log|sh|md|lock|ini|bak|old|dist)$ - [F,L,NC]
+    RewriteRule ^composer\.(?:json|lock)$ - [F,L,NC]
+
+    # Encaminha o endereço raiz e todos os recursos para public/.
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "(?i)^(?:\.|composer\.(?:json|lock)|.*\.(?:sql|log|sh|md|lock|ini|bak|old|dist))$">
+    Require all denied
+</FilesMatch>
